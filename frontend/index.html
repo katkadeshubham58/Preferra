@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preferra – Discover What You Love</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="payment.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" onclick="showPage('home')">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Preferra</span>
+      </a>
+
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search for products, brands…"
+          oninput="handleSearch(this.value)" />
+        <button class="search-btn" onclick="handleSearch(document.getElementById('searchInput').value)">
+          <i class="fas fa-search"></i>
+        </button>
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn-icon" id="darkToggle" onclick="toggleDark()" title="Dark Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="btn-icon wishlist-btn" onclick="showPage('wishlist')" title="Wishlist">
+          <i class="fas fa-heart"></i>
+          <span class="badge" id="wishlistBadge">0</span>
+        </button>
+        <button class="btn-icon cart-btn" onclick="showPage('cart')" title="Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+        <button class="btn-icon dispatch-btn" onclick="showPage('dispatch')" title="Orders & Dispatch">
+          <i class="fas fa-box"></i>
+        </button>
+        <button class="btn-primary nav-login-btn" onclick="showPage('login')">
+          <i class="fas fa-user"></i> Login
+        </button>
+        <div class="profile-menu" id="profileMenu" hidden>
+          <button class="profile-trigger" type="button" onclick="toggleProfileMenu()">
+            <span class="profile-avatar" id="profileAvatar"><span class="profile-avatar-text">P</span></span>
+            <span class="profile-copy">
+              <strong id="profileName">Profile</strong>
+              <small id="profileEmail">Signed in</small>
+            </span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown">
+            <div class="profile-dropdown-head">
+              <span class="profile-avatar large" id="profileDropdownAvatar"><span
+                  class="profile-avatar-text">P</span></span>
+              <div class="profile-dropdown-copy">
+                <small class="profile-dropdown-label">Signed in as</small>
+                <strong id="profileDropdownName">Profile</strong>
+                <span class="profile-dropdown-email" id="profileDropdownEmail">Signed in</span>
+              </div>
+            </div>
+            <button class="profile-dropdown-action" type="button" onclick="handleLogout()">
+              <i class="fas fa-right-from-bracket"></i> Logout
+            </button>
+          </div>
+        </div>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#" onclick="showPage('home'); toggleMobileMenu()">Home</a>
+      <a href="#" onclick="showPage('products'); toggleMobileMenu()">Shop</a>
+      <a href="#" onclick="showPage('cart'); toggleMobileMenu()">Cart</a>
+      <a href="#" onclick="showPage('wishlist'); toggleMobileMenu()">Wishlist</a>
+      <a href="#" onclick="showPage('dispatch'); toggleMobileMenu()">Orders & Dispatch</a>
+      <a href="#" id="mobileLoginLink" onclick="showPage('login'); toggleMobileMenu()">Login</a>
+      <div class="mobile-profile-card" id="mobileProfileCard" hidden>
+        <div class="mobile-profile-head">
+          <span class="profile-avatar" id="mobileProfileAvatar"><span class="profile-avatar-text">P</span></span>
+          <div>
+            <strong id="mobileProfileName">Profile</strong>
+            <span id="mobileProfileEmail">Signed in</span>
+          </div>
+        </div>
+        <button class="mobile-logout-btn" type="button" onclick="handleLogout(); toggleMobileMenu()">
+          <i class="fas fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-categories">
+      <div class="nav-cats-inner">
+        <a href="#" onclick="filterCategory('Electronics')"><i class="fas fa-laptop"></i> Electronics</a>
+        <a href="#" onclick="filterCategory('Fashion')"><i class="fas fa-tshirt"></i> Fashion</a>
+        <a href="#" onclick="filterCategory('Home & Kitchen')"><i class="fas fa-couch"></i> Home & Kitchen</a>
+        <a href="#" onclick="filterCategory('Sports')"><i class="fas fa-dumbbell"></i> Sports</a>
+        <a href="#" onclick="filterCategory('Beauty')"><i class="fas fa-spa"></i> Beauty</a>
+        <a href="#" onclick="filterCategory('Books')"><i class="fas fa-book"></i> Books</a>
+        <a href="#" onclick="filterCategory('Toys')"><i class="fas fa-gamepad"></i> Toys</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════ PAGES ═══════════════════════ -->
+
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page active">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-slides" id="heroSlides">
+        <div class="hero-slide active" style="background: linear-gradient(135deg,#FF6B35 0%,#FF8E53 40%,#FFC55A 100%)">
+          <div class="hero-content">
+            <span class="hero-tag animate-tag">🔥 Mega Sale</span>
+            <h1 class="hero-title animate-title">Up to <span>70% OFF</span><br />on Electronics</h1>
+            <p class="animate-sub">Discover premium gadgets at unbeatable prices. Limited time offer.</p>
+            <div class="hero-cta animate-cta">
+              <button class="btn-hero" onclick="filterCategory('Electronics')">Shop Now <i
+                  class="fas fa-arrow-right"></i></button>
+              <button class="btn-hero-ghost" onclick="showPage('products')">Explore All</button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80" alt="Electronics"
+              class="hero-img float-img" />
+          </div>
+        </div>
+        <div class="hero-slide" style="background: linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f093fb 100%)">
+          <div class="hero-content">
+            <span class="hero-tag animate-tag">💎 New Arrival</span>
+            <h1 class="hero-title animate-title">Fashion <span>Forward</span><br />Collection 2025</h1>
+            <p class="animate-sub">Style that speaks. Wear your personality with our curated fashion picks.</p>
+            <div class="hero-cta animate-cta">
+              <button class="btn-hero" onclick="filterCategory('Fashion')">Shop Fashion <i
+                  class="fas fa-arrow-right"></i></button>
+              <button class="btn-hero-ghost" onclick="showPage('products')">View All</button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Fashion"
+              class="hero-img float-img" />
+          </div>
+        </div>
+        <div class="hero-slide" style="background: linear-gradient(135deg,#11998e 0%,#38ef7d 100%)">
+          <div class="hero-content">
+            <span class="hero-tag animate-tag">🏠 Bestseller</span>
+            <h1 class="hero-title animate-title">Transform <span>Your</span><br />Living Space</h1>
+            <p class="animate-sub">Furniture & décor that turns your house into a dream home.</p>
+            <div class="hero-cta animate-cta">
+              <button class="btn-hero" onclick="filterCategory('Home & Kitchen')">Shop Home <i
+                  class="fas fa-arrow-right"></i></button>
+              <button class="btn-hero-ghost" onclick="showPage('products')">Browse All</button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Home"
+              class="hero-img float-img" />
+          </div>
+        </div>
+      </div>
+      <div class="hero-dots" id="heroDots">
+        <span class="dot active" onclick="goSlide(0)"></span>
+        <span class="dot" onclick="goSlide(1)"></span>
+        <span class="dot" onclick="goSlide(2)"></span>
+      </div>
+      <button class="hero-nav prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+      <button class="hero-nav next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+    </section>
+
+    <!-- TRUST BADGES -->
+    <section class="trust-bar">
+      <div class="trust-item"><i class="fas fa-truck-fast"></i>
+        <div><strong>Free Delivery</strong><span>On orders over ₹499</span></div>
+      </div>
+      <div class="trust-item"><i class="fas fa-shield-halved"></i>
+        <div><strong>Secure Payment</strong><span>100% protected</span></div>
+      </div>
+      <div class="trust-item"><i class="fas fa-rotate-left"></i>
+        <div><strong>Easy Returns</strong><span>30-day return policy</span></div>
+      </div>
+      <div class="trust-item"><i class="fas fa-headset"></i>
+        <div><strong>24/7 Support</strong><span>Always here for you</span></div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Shop by <span>Category</span></h2>
+          <p>Find exactly what you're looking for</p>
+        </div>
+        <div class="categories-grid">
+          <div class="cat-card cat-electronics" onclick="filterCategory('Electronics')">
+            <div class="cat-icon"><i class="fas fa-laptop"></i></div>
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=300&q=80" alt="Electronics"
+              class="cat-bg" />
+            <div class="cat-info">
+              <h3>Electronics</h3><span>500+ Products</span>
+            </div>
+          </div>
+          <div class="cat-card cat-fashion" onclick="filterCategory('Fashion')">
+            <div class="cat-icon"><i class="fas fa-tshirt"></i></div>
+            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=300&q=80" alt="Fashion"
+              class="cat-bg" />
+            <div class="cat-info">
+              <h3>Fashion</h3><span>1200+ Products</span>
+            </div>
+          </div>
+          <div class="cat-card cat-home" onclick="filterCategory('Home & Kitchen')">
+            <div class="cat-icon"><i class="fas fa-couch"></i></div>
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=300&q=80" alt="Home" class="cat-bg" />
+            <div class="cat-info">
+              <h3>Home & Kitchen</h3><span>800+ Products</span>
+            </div>
+          </div>
+          <div class="cat-card cat-sports" onclick="filterCategory('Sports')">
+            <div class="cat-icon"><i class="fas fa-dumbbell"></i></div>
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=300&q=80" alt="Sports"
+              class="cat-bg" />
+            <div class="cat-info">
+              <h3>Sports</h3><span>400+ Products</span>
+            </div>
+          </div>
+          <div class="cat-card cat-beauty" onclick="filterCategory('Beauty')">
+            <div class="cat-icon"><i class="fas fa-spa"></i></div>
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=300&q=80" alt="Beauty"
+              class="cat-bg" />
+            <div class="cat-info">
+              <h3>Beauty</h3><span>600+ Products</span>
+            </div>
+          </div>
+          <div class="cat-card cat-books" onclick="filterCategory('Books')">
+            <div class="cat-icon"><i class="fas fa-book"></i></div>
+            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=300&q=80" alt="Books"
+              class="cat-bg" />
+            <div class="cat-info">
+              <h3>Books</h3><span>2000+ Products</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLASH SALE BANNER -->
+    <section class="flash-banner">
+      <div class="container">
+        <div class="flash-inner">
+          <div class="flash-left">
+            <span class="flash-label">⚡ FLASH SALE</span>
+            <h2>Deals End In</h2>
+            <div class="countdown" id="countdown">
+              <div class="count-box"><span id="ch">05</span><label>Hours</label></div>
+              <div class="count-box"><span id="cm">23</span><label>Mins</label></div>
+              <div class="count-box"><span id="cs">59</span><label>Secs</label></div>
+            </div>
+          </div>
+          <div class="flash-right">
+            <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&q=80" alt="Flash Sale" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECOMMENDED -->
+    <section class="section" style="background: var(--bg-soft)">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Recommended <span>For You</span></h2>
+          <a href="#" onclick="showPage('products')" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="products-grid" id="recommendedGrid"></div>
+      </div>
+    </section>
+
+    <!-- PROMO BANNERS -->
+    <section class="section">
+      <div class="container">
+        <div class="promo-grid">
+          <div class="promo-card promo-orange" onclick="filterCategory('Electronics')">
+            <div class="promo-text">
+              <span>Limited Time</span>
+              <h3>Smartphones<br />& Tablets</h3>
+              <button>Shop Now →</button>
+            </div>
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&q=80" alt="Phones" />
+          </div>
+          <div class="promo-card promo-purple" onclick="filterCategory('Fashion')">
+            <div class="promo-text">
+              <span>New Season</span>
+              <h3>Summer<br />Collection</h3>
+              <button>Explore →</button>
+            </div>
+            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=300&q=80" alt="Fashion" />
+          </div>
+          <div class="promo-card promo-green" onclick="filterCategory('Beauty')">
+            <div class="promo-text">
+              <span>Top Picks</span>
+              <h3>Beauty<br />Essentials</h3>
+              <button>Discover →</button>
+            </div>
+            <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=300&q=80" alt="Beauty" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRENDING -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">🔥 Trending <span>Products</span></h2>
+          <a href="#" onclick="showPage('products')" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="products-grid" id="trendingGrid"></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section testimonials-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">What Our <span>Customers Say</span></h2>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Preferra has completely changed how I shop online. The recommendations are spot on and delivery is
+              always fast!"</p>
+            <div class="t-author"><img src="https://i.pravatar.cc/60?img=1" alt="User" />
+              <div><strong>Priya Sharma</strong><span>Verified Buyer</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Amazing product quality and the return process was super smooth. Highly recommend to everyone!"</p>
+            <div class="t-author"><img src="https://i.pravatar.cc/60?img=5" alt="User" />
+              <div><strong>Rahul Verma</strong><span>Verified Buyer</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars">★★★★☆</div>
+            <p>"Best prices I've found anywhere. The dark mode on the website is a bonus — I love shopping at night!"
+            </p>
+            <div class="t-author"><img src="https://i.pravatar.cc/60?img=9" alt="User" />
+              <div><strong>Anjali Mehta</strong><span>Verified Buyer</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+      <div class="container">
+        <div class="newsletter-inner">
+          <div>
+            <h2>Get Exclusive Deals <span>First</span></h2>
+            <p>Join 500,000+ subscribers and never miss a sale</p>
+          </div>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Enter your email…" />
+            <button onclick="subscribeNewsletter()">Subscribe <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end home -->
+
+  <!-- PRODUCTS PAGE -->
+  <div id="page-products" class="page">
+    <div class="page-header-bar">
+      <div class="container">
+        <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a> <i class="fas fa-chevron-right"></i>
+          <span id="productsPageTitle">All Products</span>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="products-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-filter"></i> Filters <i
+              class="fas fa-chevron-down" id="sidebarChevron"></i></div>
+          <div class="sidebar-body" id="sidebarBody">
+            <div class="filter-section">
+              <h4>Categories</h4>
+              <div class="filter-options" id="catFilters">
+                <label><input type="checkbox" value="all" checked onchange="applyFilters()" class="cat-check" />
+                  All</label>
+                <label><input type="checkbox" value="Electronics" onchange="applyFilters()" class="cat-check" />
+                  Electronics</label>
+                <label><input type="checkbox" value="Fashion" onchange="applyFilters()" class="cat-check" />
+                  Fashion</label>
+                <label><input type="checkbox" value="Home & Kitchen" onchange="applyFilters()" class="cat-check" /> Home
+                  & Kitchen</label>
+                <label><input type="checkbox" value="Sports" onchange="applyFilters()" class="cat-check" />
+                  Sports</label>
+                <label><input type="checkbox" value="Beauty" onchange="applyFilters()" class="cat-check" />
+                  Beauty</label>
+                <label><input type="checkbox" value="Books" onchange="applyFilters()" class="cat-check" /> Books</label>
+                <label><input type="checkbox" value="Toys" onchange="applyFilters()" class="cat-check" /> Toys</label>
+              </div>
+            </div>
+            <div class="filter-section">
+              <h4>Price Range</h4>
+              <div class="price-range">
+                <input type="range" min="0" max="100000" value="100000" id="priceRange"
+                  oninput="updatePriceLabel(this.value); applyFilters()" />
+                <div class="price-labels"><span>₹0</span><span id="priceLabel">₹1,00,000</span></div>
+              </div>
+            </div>
+            <div class="filter-section">
+              <h4>Rating</h4>
+              <div class="filter-options">
+                <label><input type="radio" name="rating" value="0" checked onchange="applyFilters()" /> All
+                  Ratings</label>
+                <label><input type="radio" name="rating" value="4" onchange="applyFilters()" /> ⭐ 4 & above</label>
+                <label><input type="radio" name="rating" value="3" onchange="applyFilters()" /> ⭐ 3 & above</label>
+              </div>
+            </div>
+            <button class="btn-primary full-width" onclick="clearFilters()">Clear All Filters</button>
+          </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="products-main">
+          <div class="products-toolbar">
+            <span id="resultCount" class="result-count">Loading…</span>
+            <div class="sort-bar">
+              <label>Sort by:</label>
+              <select id="sortSelect" onchange="applyFilters()">
+                <option value="default">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+                <option value="newest">Newest First</option>
+              </select>
+            </div>
+          </div>
+          <div class="products-grid" id="productsGrid"></div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL PAGE -->
+  <div id="page-detail" class="page">
+    <div class="page-header-bar">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#" onclick="showPage('home')">Home</a> <i class="fas fa-chevron-right"></i>
+          <a href="#" onclick="showPage('products')">Products</a> <i class="fas fa-chevron-right"></i>
+          <span id="detailBreadcrumb">Product</span>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div id="productDetailContent"></div>
+      <section class="related-products">
+        <h2 class="section-title">Related <span>Products</span></h2>
+        <div class="products-grid" id="relatedGrid"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- CART PAGE -->
+  <div id="page-cart" class="page">
+    <div class="page-header-bar">
+      <div class="container">
+        <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a> <i class="fas fa-chevron-right"></i>
+          <span>Shopping Cart</span>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="cart-layout">
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-summary" id="cartSummary"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT PAGE -->
+  <div id="page-payment" class="page">
+    <div class="page-header-bar">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#" onclick="showPage('home')">Home</a>
+          <i class="fas fa-chevron-right"></i>
+          <a href="#" onclick="showPage('cart')">Cart</a>
+          <i class="fas fa-chevron-right"></i>
+          <span>Secure Checkout</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <section class="checkout-hero-shell">
+        <div class="checkout-hero-bar">
+          <div class="checkout-hero-copy">
+            <span class="checkout-kicker">Secure Checkout</span>
+            <h2 class="section-title">Complete Your <span>Payment</span></h2>
+            <p>Review every item, confirm where it is going, and finish checkout with a faster, cleaner flow that matches the rest of Preferra.</p>
+          </div>
+          <div class="checkout-trust">
+            <span><i class="fas fa-lock"></i> SSL secured</span>
+            <span><i class="fas fa-shield-halved"></i> Fraud protection</span>
+            <span><i class="fas fa-truck-fast"></i> Fast dispatch</span>
+          </div>
+        </div>
+
+        <aside class="checkout-glance-card">
+          <div class="checkout-glance-head">
+            <span>Checkout at a glance</span>
+            <strong>Protected by Preferra</strong>
+          </div>
+          <div class="checkout-glance-grid">
+            <div class="checkout-glance-stat">
+              <strong id="checkoutHeroItemCount">0</strong>
+              <span>Items in bag</span>
+            </div>
+            <div class="checkout-glance-stat">
+              <strong id="checkoutHeroTotal">&#8377;0</strong>
+              <span>Estimated total</span>
+            </div>
+            <div class="checkout-glance-stat">
+              <strong id="checkoutHeroSavings">&#8377;0</strong>
+              <span>Promo savings</span>
+            </div>
+          </div>
+          <div class="checkout-glance-note">
+            <i class="fas fa-circle-check"></i>
+            <p>Prepaid orders move faster through dispatch, and your shipping details stay ready for future checkouts.</p>
+          </div>
+        </aside>
+      </section>
+
+      <div id="paymentSuccessState" class="payment-success-state" hidden></div>
+
+      <div id="paymentContent" class="checkout-flow-shell">
+        <div class="checkout-progress">
+          <div class="checkout-step" id="checkoutStepReview">
+            <span class="checkout-step-index">1</span>
+            <div>
+              <strong>Review Order</strong>
+              <span>Check items and quantity</span>
+            </div>
+          </div>
+          <div class="checkout-step" id="checkoutStepShipping">
+            <span class="checkout-step-index">2</span>
+            <div>
+              <strong>Shipping</strong>
+              <span>Add delivery details</span>
+            </div>
+          </div>
+          <div class="checkout-step" id="checkoutStepPayment">
+            <span class="checkout-step-index">3</span>
+            <div>
+              <strong>Payment</strong>
+              <span>Choose a secure method</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="payment-layout">
+          <div class="payment-main">
+            <section class="payment-panel">
+              <div class="payment-panel-head">
+                <div>
+                  <span>Step 1</span>
+                  <h3>Review your order</h3>
+                </div>
+                <small>Everything you picked is listed here</small>
+              </div>
+              <div id="paymentReviewItems" class="payment-review-list"></div>
+            </section>
+
+            <section class="payment-panel">
+              <div class="payment-panel-head">
+                <div>
+                  <span>Step 2</span>
+                  <h3>Shipping address</h3>
+                </div>
+                <small>Tell us where the order should land</small>
+              </div>
+
+              <form class="checkout-form" id="shippingForm" onsubmit="event.preventDefault()">
+                <div class="checkout-form-grid two-col">
+                  <div class="form-group">
+                    <label for="shippingName">Full Name</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-user"></i>
+                      <input type="text" id="shippingName" placeholder="Enter full name"
+                        oninput="handleShippingInput()" />
+                    </div>
+                    <span class="error-msg" id="shippingNameError"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="shippingEmail">Email Address</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-envelope"></i>
+                      <input type="email" id="shippingEmail" placeholder="you@example.com"
+                        oninput="handleShippingInput()" />
+                    </div>
+                    <span class="error-msg" id="shippingEmailError"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="shippingPhone">Phone Number</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-phone"></i>
+                      <input type="tel" id="shippingPhone" placeholder="10 digit mobile number"
+                        oninput="formatPhoneInput(this); handleShippingInput()" />
+                    </div>
+                    <span class="error-msg" id="shippingPhoneError"></span>
+                  </div>
+
+                  <div class="form-group form-group-wide">
+                    <label for="shippingAddress">Street Address</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-location-dot"></i>
+                      <input type="text" id="shippingAddress" placeholder="House number, street, area"
+                        oninput="handleShippingInput()" />
+                    </div>
+                    <span class="error-msg" id="shippingAddressError"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="shippingCity">City</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-city"></i>
+                      <input type="text" id="shippingCity" placeholder="City" oninput="handleShippingInput()" />
+                    </div>
+                    <span class="error-msg" id="shippingCityError"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="shippingState">State</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-map"></i>
+                      <input type="text" id="shippingState" placeholder="State" oninput="handleShippingInput()" />
+                    </div>
+                    <span class="error-msg" id="shippingStateError"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="shippingPostal">Postal Code</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-mail-bulk"></i>
+                      <input type="text" id="shippingPostal" placeholder="Postal code"
+                        oninput="formatPostalInput(this); handleShippingInput()" />
+                    </div>
+                    <span class="error-msg" id="shippingPostalError"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="shippingCountry">Country</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-earth-asia"></i>
+                      <input type="text" id="shippingCountry" placeholder="Country" oninput="handleShippingInput()" />
+                    </div>
+                    <span class="error-msg" id="shippingCountryError"></span>
+                  </div>
+                </div>
+              </form>
+
+              <div class="payment-inline-note">
+                <i class="fas fa-location-arrow"></i>
+                <div>
+                  <strong>Delivery coverage</strong>
+                  <span>We use your city, state, and postal code to estimate routing and dispatch speed.</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="payment-panel">
+              <div class="payment-panel-head">
+                <div>
+                  <span>Step 3</span>
+                  <h3>Select payment method</h3>
+                </div>
+                <small>Choose the payment experience you prefer</small>
+              </div>
+
+              <div class="payment-methods-grid">
+                <button type="button" class="payment-method-card" data-method="credit_card"
+                  onclick="selectPaymentMethod('credit_card')">
+                  <i class="fas fa-credit-card"></i>
+                  <div>
+                    <strong>Credit or Debit Card</strong>
+                    <span>Visa, Mastercard, Amex</span>
+                  </div>
+                </button>
+
+                <button type="button" class="payment-method-card" data-method="upi"
+                  onclick="selectPaymentMethod('upi')">
+                  <i class="fas fa-mobile-screen-button"></i>
+                  <div>
+                    <strong>UPI</strong>
+                    <span>Google Pay, PhonePe, Paytm</span>
+                  </div>
+                </button>
+
+                <button type="button" class="payment-method-card" data-method="wallet"
+                  onclick="selectPaymentMethod('wallet')">
+                  <i class="fas fa-wallet"></i>
+                  <div>
+                    <strong>Wallet</strong>
+                    <span>Fast one tap checkout</span>
+                  </div>
+                </button>
+
+                <button type="button" class="payment-method-card" data-method="netbanking"
+                  onclick="selectPaymentMethod('netbanking')">
+                  <i class="fas fa-building-columns"></i>
+                  <div>
+                    <strong>Net Banking</strong>
+                    <span>All major Indian banks</span>
+                  </div>
+                </button>
+
+                <button type="button" class="payment-method-card" data-method="cod"
+                  onclick="selectPaymentMethod('cod')">
+                  <i class="fas fa-box-open"></i>
+                  <div>
+                    <strong>Cash on Delivery</strong>
+                    <span>Pay after your order arrives</span>
+                  </div>
+                </button>
+              </div>
+
+              <p class="payment-method-note" id="paymentMethodHint">Secure card checkout with instant confirmation.</p>
+
+              <div class="payment-detail-stack">
+                <div class="payment-detail-panel" data-payment-panel="credit_card">
+                  <div class="card-preview">
+                    <div class="card-preview-top">
+                      <span>Preferra Pay</span>
+                      <i class="fas fa-wifi"></i>
+                    </div>
+                    <div class="card-chip"></div>
+                    <div class="card-preview-number" id="previewCardNumber">0000 0000 0000 0000</div>
+                    <div class="card-preview-bottom">
+                      <div>
+                        <small>Card Holder</small>
+                        <strong id="previewCardName">Your Name</strong>
+                      </div>
+                      <div>
+                        <small>Expires</small>
+                        <strong id="previewCardExpiry">MM/YY</strong>
+                      </div>
+                      <div class="card-brand" id="previewCardBrand">CARD</div>
+                    </div>
+                  </div>
+
+                  <div class="checkout-form-grid two-col compact-gap">
+                    <div class="form-group form-group-wide">
+                      <label for="cardName">Cardholder Name</label>
+                      <input class="checkout-input" type="text" id="cardName" placeholder="Name on card"
+                        oninput="updateCardPreview(); handlePaymentFieldChange()" />
+                      <span class="error-msg" id="cardNameError"></span>
+                    </div>
+
+                    <div class="form-group form-group-wide">
+                      <label for="cardNumber">Card Number</label>
+                      <input class="checkout-input" type="text" id="cardNumber" placeholder="1234 5678 9012 3456"
+                        inputmode="numeric" oninput="formatCardNumber(this); handlePaymentFieldChange()" />
+                      <span class="error-msg" id="cardNumberError"></span>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="cardExpiry">Expiry Date</label>
+                      <input class="checkout-input" type="text" id="cardExpiry" placeholder="MM/YY" inputmode="numeric"
+                        oninput="formatExpiry(this); handlePaymentFieldChange()" />
+                      <span class="error-msg" id="cardExpiryError"></span>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="cardCvv">CVV</label>
+                      <input class="checkout-input" type="password" id="cardCvv" placeholder="123" inputmode="numeric"
+                        oninput="formatCvv(this); handlePaymentFieldChange()" />
+                      <span class="error-msg" id="cardCvvError"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="payment-detail-panel" data-payment-panel="upi" hidden>
+                  <div class="method-info-box">
+                    <i class="fas fa-mobile-screen-button"></i>
+                    <div>
+                      <strong>UPI checkout</strong>
+                      <span>Enter your UPI ID to continue with your preferred app.</span>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="upiId">UPI ID</label>
+                    <input class="checkout-input" type="text" id="upiId" placeholder="name@bank"
+                      oninput="handlePaymentFieldChange()" />
+                    <span class="error-msg" id="upiIdError"></span>
+                  </div>
+                </div>
+
+                <div class="payment-detail-panel" data-payment-panel="wallet" hidden>
+                  <div class="method-info-box">
+                    <i class="fas fa-wallet"></i>
+                    <div>
+                      <strong>Select wallet</strong>
+                      <span>Pick your preferred wallet provider for a quick payment flow.</span>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="walletProvider">Wallet Provider</label>
+                    <select class="checkout-select" id="walletProvider" onchange="handlePaymentFieldChange()">
+                      <option value="">Choose wallet</option>
+                      <option value="Paytm">Paytm</option>
+                      <option value="Amazon Pay">Amazon Pay</option>
+                      <option value="MobiKwik">MobiKwik</option>
+                      <option value="Freecharge">Freecharge</option>
+                    </select>
+                    <span class="error-msg" id="walletProviderError"></span>
+                  </div>
+                </div>
+
+                <div class="payment-detail-panel" data-payment-panel="netbanking" hidden>
+                  <div class="method-info-box">
+                    <i class="fas fa-building-columns"></i>
+                    <div>
+                      <strong>Choose your bank</strong>
+                      <span>Payments are redirected to your bank's secure gateway.</span>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="bankName">Bank</label>
+                    <select class="checkout-select" id="bankName" onchange="handlePaymentFieldChange()">
+                      <option value="">Select bank</option>
+                      <option value="HDFC Bank">HDFC Bank</option>
+                      <option value="ICICI Bank">ICICI Bank</option>
+                      <option value="State Bank of India">State Bank of India</option>
+                      <option value="Axis Bank">Axis Bank</option>
+                      <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                    </select>
+                    <span class="error-msg" id="bankNameError"></span>
+                  </div>
+                </div>
+
+                <div class="payment-detail-panel" data-payment-panel="cod" hidden>
+                  <div class="method-info-box">
+                    <i class="fas fa-box-open"></i>
+                    <div>
+                      <strong>Cash on Delivery selected</strong>
+                      <span>No payment details are needed right now. Our delivery partner will collect the amount at
+                        delivery.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="payment-sidebar">
+            <div class="payment-summary-card" id="paymentSummary"></div>
+            <button type="button" class="btn-primary checkout-submit-btn" id="completePaymentBtn"
+              onclick="processPayment()">Complete Payment</button>
+            <button type="button" class="checkout-back-btn" onclick="showPage('cart')">Back to Cart</button>
+            <div class="payment-support-card">
+              <div class="payment-support-head">
+                <i class="fas fa-headset"></i>
+                <div>
+                  <strong>Need help before you pay?</strong>
+                  <span>Everything below updates live while you edit your order.</span>
+                </div>
+              </div>
+              <div class="payment-support-points">
+                <span><i class="fas fa-circle-check"></i> Free shipping stays applied</span>
+                <span><i class="fas fa-circle-check"></i> Promo codes can be edited anytime</span>
+                <span><i class="fas fa-circle-check"></i> Orders appear instantly in tracking</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WISHLIST PAGE -->
+  <div id="page-wishlist" class="page">
+    <div class="page-header-bar">
+      <div class="container">
+        <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a> <i class="fas fa-chevron-right"></i>
+          <span>My Wishlist</span>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <h2 class="section-title" style="margin:2rem 0">My <span>Wishlist</span></h2>
+      <div class="products-grid" id="wishlistGrid"></div>
+    </div>
+  </div>
+
+  <!-- LOGIN PAGE -->
+  <div id="page-login" class="page">
+    <div class="auth-page">
+      <div class="auth-visual">
+        <div class="auth-visual-content">
+          <span class="logo-icon big">✦</span>
+          <h2>Welcome to Preferra</h2>
+          <p>Your one-stop destination for everything you love. Shop smarter, live better.</p>
+          <ul class="auth-perks">
+            <li><i class="fas fa-check-circle"></i> Exclusive member deals</li>
+            <li><i class="fas fa-check-circle"></i> Free delivery on first order</li>
+            <li><i class="fas fa-check-circle"></i> Track orders in real time</li>
+            <li><i class="fas fa-check-circle"></i> Easy returns & refunds</li>
+          </ul>
+        </div>
+      </div>
+      <div class="auth-form-wrap">
+        <div class="auth-card" id="loginCard">
+          <div class="auth-logo"><span class="logo-icon">✦</span> Preferra</div>
+          <h2>Sign In</h2>
+          <p class="auth-sub">Welcome back! Please enter your details.</p>
+          <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label>Email Address</label>
+              <div class="input-wrap"><i class="fas fa-envelope"></i><input type="email" id="authEmail"
+                  placeholder="you@example.com" required /></div>
+              <span class="error-msg" id="emailErr"></span>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <div class="input-wrap"><i class="fas fa-lock"></i><input type="password" id="authPassword"
+                  placeholder="Enter password" required /><i class="fas fa-eye pwd-toggle"
+                  onclick="togglePwd(this)"></i></div>
+              <span class="error-msg" id="pwdErr"></span>
+            </div>
+            <button type="submit" class="btn-primary full-width big-btn">Sign In</button>
+          </form>
+          <div class="auth-divider"><span>or continue with</span></div>
+          <div class="social-auth">
+            <button type="button" class="social-btn" onclick="loginWithGoogle()"><i class="fab fa-google"
+                style="color:#EA4335"></i> Google</button>
+            <button type="button" class="social-btn" onclick="loginWithFacebook()"><i class="fab fa-facebook"
+                style="color:#1877f2"></i> Facebook</button>
+          </div>
+          <p class="auth-switch">Don't have an account? <a href="#" onclick="showPage('signup'); return false;">Sign
+              Up</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNUP PAGE -->
+  <div id="page-signup" class="page">
+    <div class="auth-page">
+      <div class="auth-visual">
+        <div class="auth-visual-content">
+          <span class="logo-icon big">✦</span>
+          <h2>Join Preferra</h2>
+          <p>Create your account and join millions of happy shoppers. Start saving today!</p>
+          <ul class="auth-perks">
+            <li><i class="fas fa-check-circle"></i> Exclusive welcome bonus</li>
+            <li><i class="fas fa-check-circle"></i> Free shipping on orders</li>
+            <li><i class="fas fa-check-circle"></i> Personalized recommendations</li>
+            <li><i class="fas fa-check-circle"></i> Secure & safe shopping</li>
+          </ul>
+        </div>
+      </div>
+      <div class="auth-form-wrap">
+        <div class="auth-card" id="signupCard">
+          <div class="auth-logo"><span class="logo-icon">✦</span> Preferra</div>
+          <h2>Create Account</h2>
+          <p class="auth-sub">Join us and discover amazing products at great prices.</p>
+          <form onsubmit="handleSignup(event)">
+            <div class="form-group">
+              <label>Full Name</label>
+              <div class="input-wrap"><i class="fas fa-user"></i><input type="text" id="fullName"
+                  placeholder="Your full name" required /></div>
+              <span class="error-msg" id="nameErrorMsg"></span>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <div class="input-wrap"><i class="fas fa-envelope"></i><input type="email" id="signupEmail"
+                  placeholder="you@example.com" required /></div>
+              <span class="error-msg" id="emailErrorMsg"></span>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <div class="input-wrap"><i class="fas fa-lock"></i><input type="password" id="signupPassword"
+                  placeholder="Create password" required /><i class="fas fa-eye pwd-toggle"
+                  onclick="toggleSignupPwd(this)"></i></div>
+              <span class="error-msg" id="passwordErrorMsg"></span>
+            </div>
+            <div class="form-group">
+              <label>Confirm Password</label>
+              <div class="input-wrap"><i class="fas fa-lock"></i><input type="password" id="confirmPassword"
+                  placeholder="Confirm password" required /><i class="fas fa-eye pwd-toggle"
+                  onclick="toggleConfirmPwd(this)"></i></div>
+              <span class="error-msg" id="confirmErrorMsg"></span>
+            </div>
+            <button type="submit" class="btn-primary full-width big-btn">Create Account</button>
+          </form>
+          <div class="auth-divider"><span>or sign up with</span></div>
+          <div class="social-auth">
+            <button type="button" class="social-btn" onclick="loginWithGoogle()"><i class="fab fa-google"
+                style="color:#EA4335"></i> Google</button>
+            <button type="button" class="social-btn" onclick="loginWithFacebook()"><i class="fab fa-facebook"
+                style="color:#1877f2"></i> Facebook</button>
+          </div>
+          <p class="auth-switch">Already have an account? <a href="#" onclick="showPage('login'); return false;">Sign
+              In</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISPATCH PAGE -->
+  <div id="page-dispatch" class="page">
+    <div class="page-header-bar">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#" onclick="showPage('home')">Home</a>
+          <i class="fas fa-chevron-right"></i>
+          <span>Orders & Dispatch</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="dispatch-page">
+        <div class="dispatch-header">
+          <h1>Your Orders & Shipments</h1>
+          <p>Track your orders and see where your products are headed</p>
+        </div>
+
+        <!-- Login Prompt -->
+        <div id="dispatchLoginPrompt" class="dispatch-login-prompt">
+          <div class="prompt-card">
+            <i class="fas fa-lock"></i>
+            <h2>Sign in to view your orders</h2>
+            <p>Please login to see your order status and shipment tracking</p>
+            <button class="btn-primary" onclick="showPage('login')">
+              <i class="fas fa-sign-in-alt"></i> Sign In
+            </button>
+            <p class="prompt-text">Don't have an account? <a href="#" onclick="showPage('signup')">Create one now</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Orders List (shown when logged in) -->
+        <div id="dispatchOrdersContainer" class="dispatch-orders-container" style="display: none;">
+          <!-- Empty State -->
+          <div id="dispatchEmptyState" class="dispatch-empty-state">
+            <div class="empty-illustration">
+              <i class="fas fa-shopping-bag"></i>
+            </div>
+            <h2>No Orders Yet</h2>
+            <p>You haven't placed any orders yet. Start shopping to see them here!</p>
+            <button class="btn-primary" onclick="showPage('products')">
+              <i class="fas fa-shopping-bag"></i> Start Shopping
+            </button>
+          </div>
+
+          <!-- Orders List -->
+          <div id="dispatchOrdersList" class="dispatch-orders-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><span class="logo-icon">✦</span><span class="logo-text">Preferra</span></div>
+          <p>Your favourite destination for shopping. Quality products. Trusted sellers. Fast delivery.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="#" onclick="filterCategory('Electronics')">Electronics</a>
+          <a href="#" onclick="filterCategory('Fashion')">Fashion</a>
+          <a href="#" onclick="filterCategory('Home & Kitchen')">Home & Kitchen</a>
+          <a href="#" onclick="filterCategory('Sports')">Sports</a>
+          <a href="#" onclick="filterCategory('Beauty')">Beauty</a>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <a href="#">Customer Service</a>
+          <a href="#" onclick="showPage('dispatch'); return false;">Track Order</a>
+          <a href="#">Returns</a>
+          <a href="#">FAQs</a>
+          <a href="#">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About Us</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+          <a href="#">Sitemap</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Preferra|Made in India ❤️|Developer:Shubham Katkade </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- PRICE COMPARISON MODAL -->
+  <div class="compare-modal" id="compareModal" hidden>
+    <div class="compare-backdrop" onclick="closeCompareModal()"></div>
+    <div class="compare-dialog" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+      <button class="compare-close" type="button" onclick="closeCompareModal()" aria-label="Close compare prices">
+        <i class="fas fa-xmark"></i>
+      </button>
+      <div class="compare-content" id="compareContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="payment.js"></script>
+</body>
+
+</html>

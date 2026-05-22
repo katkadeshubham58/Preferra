@@ -1,0 +1,167 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                  PREFERRA E-COMMERCE QUICK START GUIDE                     ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+📋 REQUIREMENTS:
+   ✓ Node.js 14+ (Download from nodejs.org)
+   ✓ Python 3 (Optional, for local server)
+   ✓ Windows/Mac/Linux
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 FASTEST WAY TO RUN:
+
+1️⃣  OPEN TWO COMMAND PROMPTS/TERMINALS
+    
+2️⃣  IN FIRST TERMINAL - Start Backend:
+    
+    Double-click: START_BACKEND.bat
+    
+    Or manually:
+    cd backend
+    npm install
+    npm start
+    
+    ✅ Wait for: "Preferra Backend running on http://localhost:5000"
+
+3️⃣  IN SECOND TERMINAL - Start Frontend:
+    
+    Double-click: START_FRONTEND.bat
+    
+    Or manually:
+    cd frontend
+    python -m http.server 3000
+    
+    ✅ Wait for: "Serving HTTP on port 3000"
+
+4️⃣  OPEN BROWSER:
+    
+    http://localhost:3000
+    
+    ✅ You should see the Preferra homepage!
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🧪 TESTING THE APPLICATION:
+
+✓ Try clicking around the website
+✓ Click "Login" button to see login page with working Google icon
+✓ Sign up or login with:
+  - Email: test@example.com
+  - Password: password123
+✓ Add products to cart
+✓ Add items to wishlist
+✓ Search for products
+✓ Try dark mode toggle (moon icon)
+✓ Filter by category or price range
+
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ TROUBLESHOOTING:
+
+Problem: "Port 5000 already in use"
+Solution: Change PORT in backend/.env to 3001, then update frontend script.js API_URL
+
+Problem: "Module not found: express"
+Solution: Go to backend folder and run: npm install
+
+Problem: "Python/http-server not found"
+Solution: Install Python 3 from python.org or Node.js http-server: npm install -g http-server
+
+Problem: "CORS error"
+Solution: Make sure backend is running on localhost:5000
+
+Problem: "Can't connect to API"
+Solution: 
+  - Check if backend is running (should see "Preferra Backend running")
+  - Check if they're using http://localhost:3000, not file://
+  - Check browser console for errors (F12)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📁 PROJECT STRUCTURE:
+
+backend/
+├── server.js           (Main server file)
+├── package.json        (Dependencies)
+├── .env               (Configuration)
+└── routes/
+    ├── auth.js        (Login/Signup)
+    ├── products.js    (Products API)
+    ├── cart.js        (Shopping cart)
+    ├── wishlist.js    (Wishlist)
+    └── orders.js      (Orders)
+
+frontend/
+├── index.html         (Main page)
+├── style.css         (Styling)
+└── script.js         (Frontend logic + API calls)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✨ FEATURES IMPLEMENTED:
+
+✅ User Authentication (Login/Signup)
+✅ Authentication now includes Google OAuth icon (fixed!)
+✅ Product Browsing & Search
+✅ Shopping Cart Management
+✅ Wishlist Management
+✅ Order Placement
+✅ Category & Price Filtering
+✅ Dark Mode Toggle
+✅ Responsive Design
+✅ Real-time Cart Updates
+✅ Toast Notifications
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔗 API ENDPOINTS:
+
+Authentication:
+  POST   /api/auth/signin       - Login
+  POST   /api/auth/signup       - Register
+  GET    /api/auth/verify/:id   - Verify session
+
+Products:
+  GET    /api/products          - Get all products
+  GET    /api/products/:id      - Get product by ID
+  GET    /api/products/search/:query - Search
+
+Cart:
+  POST   /api/cart/add          - Add to cart
+  GET    /api/cart/:userId      - Get cart
+  POST   /api/cart/remove       - Remove item
+  POST   /api/cart/update       - Update quantity
+
+Wishlist:
+  POST   /api/wishlist/add      - Add to wishlist
+  GET    /api/wishlist/:userId  - Get wishlist
+  POST   /api/wishlist/remove   - Remove item
+
+Orders:
+  POST   /api/orders/create     - Create order
+  GET    /api/orders/:userId    - Get user orders
+  GET    /api/orders/:orderId   - Get order details
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📝 NOTES:
+
+- Backend uses in-memory storage (data resets when server restarts)
+- For production use: MongoDB/PostgreSQL + proper authentication
+- Google & Facebook OAuth buttons are ready for integration
+- All files properly organized in frontend/ and backend/ folders
+- Update API_URL in frontend/script.js if using different ports
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Need Help? Check:
+- Browser Console: F12 > Console tab
+- Terminal Output: Both backend and frontend terminals
+- README.md for more details
+- frontend/script.js for API configuration
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Happy Shopping! 🛍️
+Made with ❤️  - Preferra

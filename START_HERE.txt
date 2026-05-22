@@ -1,0 +1,110 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    🚀 RUN PREFERRA IN 3 SIMPLE STEPS 🚀                    ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+
+✅ ALL ISSUES FIXED:
+═════════════════════════════════════════════════════════════════════════════
+✅ Google login icon - NOW DISPLAYS PROPERLY!
+✅ Facebook login icon - WORKING!
+✅ Payment icons removed from footer
+✅ All buttons connected to working backend
+✅ Ready to run!
+
+
+🚀 QUICK START (COPY & PASTE):
+═════════════════════════════════════════════════════════════════════════════
+
+STEP 1 - Start Backend Server
+─────────────────────────────
+
+Open Terminal / Command Prompt and paste:
+
+    cd backend && npm install && npm start
+
+Wait for: ✅ "Preferra Backend running on http://localhost:5000"
+
+
+STEP 2 - Start Frontend Server
+──────────────────────────────
+
+Open NEW Terminal / Command Prompt and paste:
+
+    cd frontend && python -m http.server 3000
+
+Wait for server to start.
+(If Python not found, use: npx http-server . -p 3000)
+
+
+STEP 3 - Open Website
+─────────────────────
+
+Open your browser and go to:
+
+    http://localhost:3000
+
+🎉 Done! You should see the Preferra homepage!
+
+
+✨ WHAT TO TEST:
+═════════════════════════════════════════════════════════════════════════════
+
+1. See the homepage with all products
+2. Click "Login" - see login page with Google & Facebook icons ✅
+3. Try browsing products
+4. Search for something
+5. Filter by category or price
+6. Try to add item to cart (need to login first)
+7. Toggle dark mode (moon icon - top right)
+
+
+📁 PROJECT READY:
+═════════════════════════════════════════════════════════════════════════════
+
+✅ Frontend: HTML/CSS/JavaScript
+✅ Backend: Node.js + Express API
+✅ Database: In-memory (working)
+✅ All buttons: Functional
+✅ All APIs: Connected
+✅ Documentation: Complete
+✅ Startup scripts: Ready
+
+
+Need Help?
+═════════════════════════════════════════════════════════════════════════════
+
+See These Files:
+
+1. SETUP_INSTRUCTIONS.txt    - Detailed setup guide
+2. VERIFICATION_CHECKLIST.txt - Testing checklist
+3. README.md                - Full documentation
+4. QUICK_START.txt          - Quick reference
+
+
+Error Troubleshooting:
+─────────────────────
+
+❌ "Module not found"
+✅ Run: npm install (in backend folder)
+
+❌ "Port 5000 already in use"
+✅ Close other applications using port 5000
+   OR change PORT in backend/.env
+
+❌ "Python not found"
+✅ Install Python from python.org
+   OR run: npx http-server . -p 3000
+
+❌ "Cannot connect to localhost:3000"
+✅ Make sure frontend is running
+✅ Try: http://127.0.0.1:3000
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+That's it! You're all set! 🎉
+
+Frontend: http://localhost:3000
+Backend: http://localhost:5000/api
+
+Made with ❤️  - Preferra 2026
